@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Custom scrollbar tokens (Light theme) */
+    --tk-scrollbar-size: 6px;
+    --tk-scrollbar-track: #f1f5f9;
+    --tk-scrollbar-thumb: #cbd5e1;
+    --tk-scrollbar-thumb-hover: #94a3b8;
+  }
+
+  .dark {
+    /* Custom scrollbar tokens (Dark theme) */
+    --tk-scrollbar-track: #0f172a;
+    --tk-scrollbar-thumb: #334155;
+    --tk-scrollbar-thumb-hover: #475569;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--tk-scrollbar-thumb) var(--tk-scrollbar-track);
+    }
+  }
+
+  *::-webkit-scrollbar {
+    width: var(--tk-scrollbar-size);
+    height: var(--tk-scrollbar-size);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--tk-scrollbar-track);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--tk-scrollbar-thumb);
+    border-radius: 9999px;
+    transition: background-color 150ms ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--tk-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Capacitor & mobile safe-area helpers */
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-pl {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.safe-pr {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-p-top-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-p-bottom-bar {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom, 0px));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth subtle UI animations using compositor-only properties */
+@keyframes tkFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tkFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tkFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tkScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tkScaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+}
+
+@keyframes tkSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tkSheetDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes tkToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes tkToastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px) scale(0.98);
+  }
+}
+
+.animate-tk-fade {
+  animation: tkFadeIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-fade-out {
+  animation: tkFadeOut 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-enter {
+  animation: tkFadeSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-scale {
+  animation: tkScaleIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-scale-out {
+  animation: tkScaleOut 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-sheet {
+  animation: tkSheetUp 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-sheet-out {
+  animation: tkSheetDown 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-toast-in {
+  animation: tkToastIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tk-toast-out {
+  animation: tkToastOut 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Skeleton shimmer */
+@keyframes tkPulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-tk-skeleton {
+  animation: tkPulseSoft 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tk-fade,
+  .animate-tk-fade-out,
+  .animate-tk-enter,
+  .animate-tk-scale,
+  .animate-tk-scale-out,
+  .animate-tk-sheet,
+  .animate-tk-sheet-out,
+  .animate-tk-toast-in,
+  .animate-tk-toast-out,
+  .animate-tk-skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+}

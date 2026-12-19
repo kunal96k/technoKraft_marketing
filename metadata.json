@@ -1,0 +1,6 @@
+{
+  "name": "TechnoKraft Marketing Hub",
+  "description": "Centralized WhatsApp and Email Marketing Campaign Management Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

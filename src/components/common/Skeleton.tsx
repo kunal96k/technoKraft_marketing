@@ -1,0 +1,14 @@
+import React from 'react';
+
+interface SkeletonProps {
+  className?: string;
+}
+
+export const Skeleton: React.FC<SkeletonProps> = ({ className = '' }) => {
+  return (
+    <div
+      aria-hidden="true"
+      className={`rounded-md bg-slate-200/80 dark:bg-slate-800/80 animate-tk-skeleton ${className}`}
+    />
+  );
+};
